@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Block Ai Scrapers
+ * Plugin Name: Block AI Scrapers
  * Description: A simple way to block AI Scraper bots in your WordPress' <code>.htaccess</code>, <code>nginx</code>, or <code>robots.txt</code> file! A <a href="https://frosty.media/">Frosty Media</a> plugin.
  * Author: Austin Passy
  * Author URI: https://github.com/thefrosty
@@ -98,7 +98,7 @@ $plugin
     ->addOnHook(RobotsTxt::class, 'admin_init')
     ->addOnConditionDeferred(
         wp_hook: Settings::class,
-        function: fn() => current_user_can('activate_plugins'),
+        function: static fn() => current_user_can('activate_plugins'),
         tag: 'init',
         admin_only: true,
         args: [$container]
@@ -117,7 +117,7 @@ register_deactivation_hook(
     static function (): void {
         if (!is_readable(__DIR__ . '/vendor/autoload.php') || !class_exists(DarkVisitors::class)) {
             if (defined('WP_DEBUG') && WP_DEBUG) {
-                error_log('The Block Ai Scrapers plugin could not run proper deactivation hook.');
+                error_log('The Block AI Scrapers plugin could not run proper deactivation hook.');
             }
             return;
         }

@@ -6,8 +6,6 @@ namespace TheFrosty\WpBlockAiScrapers\Api;
 
 use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
 use function implode;
-use function preg_replace;
-use function sprintf;
 use function str_contains;
 
 /**
@@ -35,14 +33,13 @@ class RobotsTxt extends Writer
         if ($contents !== null) {
             // Replace rules if they already exist.
             if (str_contains($contents, DarkVisitors::BEGIN_STRING)) {
-                $regex = sprintf("/(?s)(%s).*?(%s)/", DarkVisitors::BEGIN_STRING, DarkVisitors::END_STRING);
-                $contents = preg_replace($regex, $this->buildContent($results), $contents);
+                $contents = $this->replaceRules($contents, $this->buildContent($results));
 
                 $this->putContents($file, $contents);
                 return;
             }
 
-            $contents .= $this->buildContent($results);
+            $contents = $this->joinRules($contents, $this->buildContent($results), '');
             $this->putContents($file, $contents);
         }
     }

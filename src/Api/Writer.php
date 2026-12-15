@@ -12,12 +12,19 @@ use Throwable;
 use function add_query_arg;
 use function admin_url;
 use function array_column;
+use function count;
 use function esc_url;
 use function in_array;
+use function is_array;
 use function is_string;
+use function ltrim;
+use function preg_split;
+use function rtrim;
+use function sprintf;
 use function wp_nonce_url;
 use function wp_unslash;
 use function wp_verify_nonce;
+use const PHP_EOL;
 
 /**
  * Class Writer
@@ -114,6 +121,42 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
      * @return string
      */
     abstract protected function buildContent(array $results): string;
+
+    /**
+     * Replace the existing rules in the contents, keeping a blank line between them and the surrounding content.
+     * @param string $contents
+     * @param string $rules
+     * @return string
+     */
+    protected function replaceRules(string $contents, string $rules): string
+    {
+        $regex = sprintf('/%s.*?%s/s', DarkVisitors::BEGIN_STRING, DarkVisitors::END_STRING);
+        $parts = preg_split($regex, $contents, 2);
+
+        // Leave the contents alone if the closing marker is missing.
+        if (!is_array($parts) || count($parts) !== 2) {
+            return $contents;
+        }
+
+        return $this->joinRules($parts[0], $rules, $parts[1]);
+    }
+
+    /**
+     * Join the rules with the content before and after them, separated by a blank line.
+     * @param string $before
+     * @param string $rules
+     * @param string $after
+     * @return string
+     */
+    protected function joinRules(string $before, string $rules, string $after): string
+    {
+        $before = rtrim($before, "\r\n");
+        $after = ltrim($after, "\r\n");
+
+        return ($before === '' ? '' : $before . PHP_EOL . PHP_EOL) .
+            $rules . PHP_EOL .
+            ($after === '' ? '' : PHP_EOL . $after);
+    }
 
     /**
      * Return the results from file type.
