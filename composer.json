@@ -61,7 +61,10 @@
       "[ $COMPOSER_DEV_MODE -eq 0 ] || @install-codestandards"
     ],
     "phpcs": [
-      "bash ./vendor/bin/phpcs.sh"
+      "bash ./vendor/bin/phpcs.sh --standard=phpcs-ruleset.xml"
+    ],
+    "phpcs:fix": [
+      "bash ./vendor/bin/phpcbf.sh --standard=phpcs-ruleset.xml"
     ],
     "phpstan": [
       "bash ./vendor/bin/phpstan.sh"

@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
-<ruleset name="WP-Block-Ai-Scrapers" namespace="TheFrosty">
+<ruleset name="WP-Block-AI-Scrapers" namespace="TheFrosty\WpBlockAiScrapers">
 
-    <description>Coding Standards.</description>
+    <description>Coding Standards for the WP Block AI Scrapers codebase.</description>
 
+    <file>resources</file>
     <file>src</file>
+    <file>wp-block-ai-scrapers.php</file>
 
     <exclude-pattern>*/tests/*</exclude-pattern>
 
@@ -15,9 +17,17 @@
     <arg name="tab-width" value="4"/>
 
     <config name="ignore_warnings_on_exit" value="1"/>
-    <config name="minimum_supported_wp_version" value="6.1"/>
+    <config name="minimum_supported_wp_version" value="6.2"/>
     <config name="testVersion" value="8.4-"/>
 
     <!-- Shared standard from thefrosty/coding-standard (TheFrostyCodingStandard/ruleset.xml). -->
     <rule ref="TheFrostyCodingStandard"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="wp-block-ai-scrapers"/>
+            </property>
+        </properties>
+    </rule>
 </ruleset>
