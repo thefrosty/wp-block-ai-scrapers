@@ -158,7 +158,7 @@ onclick="document.getElementById(\'block-ai-scrapers\').classList.toggle(\'hidde
         $query = parse_url($this->getRequest()->server->get('REQUEST_URI', ''), PHP_URL_QUERY);
         $class = is_string($query) && str_contains($query, $plugin) ? '' : 'hidden';
 
-        $view = $this->getView(ServiceProvider::WP_UTILITIES_VIEW);
+        $view = $this->getView(ServiceProvider::VIEW);
         $view->render('plugins/after-plugin-row', [
             'query' => $query,
             'class' => $class,
