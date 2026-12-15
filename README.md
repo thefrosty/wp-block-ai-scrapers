@@ -4,7 +4,7 @@
 **Donate link:** [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7431290)  
 **Tags:** ai-bots, robots-txt, nginx-conf, htaccess-rule  
 **Requires at least:** 6.7  
-**Tested up to:** 6.5.0  
+**Tested up to:** 7.1  
 **Requires PHP:** 8.4  
 **Stable tag:** 1.0.1  
 **License:** GPLv2 or later  

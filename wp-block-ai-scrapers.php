@@ -6,7 +6,7 @@
  * Author URI: https://github.com/thefrosty
  * Version: 1.0.2
  * Requires at least: 6.7
- * Tested up to: 6.5
+ * Tested up to: 7.1
  * Requires PHP: 8.4
  * Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
  * GitHub Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
