@@ -16,13 +16,12 @@
     "allow-plugins": {
       "composer/*": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true,
       "roots/wordpress-core-installer": true
     },
     "discard-changes": true,
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.1"
+      "php": "8.4.1"
     },
     "preferred-install": {
       "*": "dist"
@@ -31,20 +30,17 @@
     "sort-packages": true
   },
   "require": {
-    "php": "^8.1",
+    "php": "^8.4",
     "composer/installers": "~2.0",
-    "pimple/pimple": "^3.2",
-    "symfony/http-foundation": "~6.0 || ~7.0",
-    "thefrosty/wp-utilities": "^3.3"
+    "php-di/php-di": "^7.1",
+    "symfony/http-foundation": "^8.1.11",
+    "thefrosty/wp-utilities": "^4.5"
   },
   "require-dev": {
-    "php-stubs/wordpress-stubs": "~6.2",
-    "phpstan/extension-installer": "^1.2",
-    "roots/wordpress": "^6.2",
+    "roots/wordpress": "^7.0",
     "symfony/var-dumper": "^6.4",
-    "szepeviktor/phpstan-wordpress": "^1.1",
     "thefrosty/coding-standard": "dev-main",
-    "vimeo/psalm": "^5.6"
+    "thefrosty/wp-utilities-dev": "dev-main"
   },
   "autoload": {
     "psr-4": {
@@ -61,16 +57,10 @@
       "[ $COMPOSER_DEV_MODE -eq 0 ] || @install-codestandards"
     ],
     "phpcs": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpcs.sh"
+      "bash ./vendor/bin/phpcs.sh --standard=phpcs-ruleset.xml"
     ],
-    "phpmd": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpmd.sh"
-    ],
-    "phpstan": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpstan.sh"
-    ],
-    "psalm": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/psalm.sh"
+    "phpcs:fix": [
+      "bash ./vendor/bin/phpcbf.sh --standard=phpcs-ruleset.xml"
     ],
     "tests": [
       "@phpcs"

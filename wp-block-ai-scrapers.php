@@ -5,9 +5,9 @@
  * Author: Austin Passy
  * Author URI: https://github.com/thefrosty
  * Version: 1.0.2
- * Requires at least: 6.2
- * Tested up to: 6.5
- * Requires PHP: 8.1
+ * Requires at least: 6.7
+ * Tested up to: 7.1
+ * Requires PHP: 8.4
  * Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
  * GitHub Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
  * Primary Branch: develop
@@ -18,14 +18,12 @@ namespace TheFrosty\WpBlockAiScrapers;
 
 defined('ABSPATH') || exit;
 
-use Pimple\Container;
 use TheFrosty\WpBlockAiScrapers\Api\Htaccess;
 use TheFrosty\WpBlockAiScrapers\Api\RobotsTxt;
 use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Cron;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Settings;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
-use UnexpectedValueException;
 use function add_action;
 use function add_filter;
 use function apply_filters;
@@ -62,11 +60,11 @@ add_action('admin_notices', static function (): void {
     echo wp_kses_post(sprintf('<div class="error">%s</div>', wpautop($message)));
 });
 
-if (version_compare(PHP_VERSION, '8.1', '<')) {
+if (version_compare(PHP_VERSION, '8.4', '<')) {
     return add_filter('block_ai_scrapers_shutdown_error_message', static function (): string {
         return sprintf(
             esc_html__(
-                'Notice: WP Block AI Scrapers requires PHP version >= 8.1, you are running %s, all features are currently disabled.',
+                'Notice: WP Block AI Scrapers requires PHP version >= 8.4, you are running %s, all features are currently disabled.',
                 'wp-block-ai-scrapers'
             ),
             PHP_VERSION
@@ -86,11 +84,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 }
 
 $plugin = PluginFactory::create('block-ai-scrapers');
-$container = $plugin->getContainer();
-if (!$container instanceof Container) {
-    throw new UnexpectedValueException('Unexpected object in Plugin container.');
-}
-$container->register(new ServiceProvider());
+$plugin->addServiceProvider(new ServiceProvider());
 
 $plugin
     ->add(new Cron())
@@ -101,7 +95,7 @@ $plugin
         function: static fn() => current_user_can('activate_plugins'),
         tag: 'init',
         admin_only: true,
-        args: [$container]
+        args: [$plugin->getContainer()]
     )
     ->initialize();
 

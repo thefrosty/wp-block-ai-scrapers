@@ -223,9 +223,11 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
     protected function verifyNonce(): bool
     {
         $query = $this->getRequest()->query;
+
         return ($query->has('action') && $query->get('action') === self::ACTION) &&
             ($query->has('file') && in_array($query->get('file'), array_column(File::cases(), 'value'), true)) &&
-            ($query->has(self::NONCE_KEY) && wp_verify_nonce($query->get(self::NONCE_KEY), self::NONCE_ACTION) !== false);
+            $query->has(self::NONCE_KEY) &&
+            wp_verify_nonce($query->get(self::NONCE_KEY), self::NONCE_ACTION) !== false;
     }
 
     /**

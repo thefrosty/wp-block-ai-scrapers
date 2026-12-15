@@ -21,13 +21,17 @@ name: Generate Installable Plugin and Upload as Release Asset
 on:
   release:
     types: [published]
+
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build and Upload Release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set Release Version env
         run: |
@@ -36,10 +40,10 @@ jobs:
           echo "RELEASE_VERSION=${VERSION//v}" >> $GITHUB_ENV
       # see https://github.com/shivammathur/setup-php
 
-      - name: Use PHP 8.1
+      - name: Use PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.1
+          php-version: "8.4"
           coverage: none
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,15 +60,15 @@ jobs:
           args: zip -X -r build/wp-block-ai-scrapers.zip . -x *.git* bin** node_modules/\* .* "*/\.*" *.dist *.xml *.neon composer.* package*.json tests** build**
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wp-block-ai-scrapers
           path: build/wp-block-ai-scrapers.zip
 
       - name: Upload to release
-        uses: JasonEtco/upload-to-release@master
+        uses: softprops/action-gh-release@v3
         with:
-          args: build/wp-block-ai-scrapers.zip application/zip
+          files: build/wp-block-ai-scrapers.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
 
@@ -75,8 +79,8 @@ jobs:
           args: zip -X -r build/wp-block-ai-scrapers-${{ env.RELEASE_VERSION }}.zip . -x *.git* bin** node_modules/\* .* "*/\.*" *.dist *.xml *.neon composer.* package*.json tests** build**
 
       - name: Upload duplicate to release
-        uses: JasonEtco/upload-to-release@master
+        uses: softprops/action-gh-release@v3
         with:
-          args: build/wp-block-ai-scrapers-${{ env.RELEASE_VERSION }}.zip application/zip
+          files: build/wp-block-ai-scrapers-${{ env.RELEASE_VERSION }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
