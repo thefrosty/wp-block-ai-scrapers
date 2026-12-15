@@ -14,7 +14,7 @@ on:
   workflow_call:
 
 env:
-  PHP_VERSION: '8.1'
+  PHP_VERSION: '8.4'
 
 # Cancels all previous workflow runs for the same branch that have not yet completed.
 concurrency:
@@ -73,31 +73,6 @@ jobs:
         continue-on-error: true # Allow PHPStan to fail (for now)
         id: phpstan
         run: composer phpstan
-        env:
-          CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
-
-  run-psalm:
-    name: Run Psalm
-    runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'pull_request' }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup
-        id: ci-setup
-        uses: ./.github/actions/ci-setup
-        with:
-          extensions: 'curl'
-          extensions-cache-key: run-psalm
-          php-version: ${{ env.PHP_VERSION }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tools: 'composer, psalm'
-
-      - name: Run Psalm
-        continue-on-error: true # Allow Psalm to fail (for now)
-        id: psalm
-        run: composer psalm
         env:
           CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
 

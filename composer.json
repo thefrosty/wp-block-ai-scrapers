@@ -22,7 +22,7 @@
     "discard-changes": true,
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.1"
+      "php": "8.4.1"
     },
     "preferred-install": {
       "*": "dist"
@@ -31,11 +31,11 @@
     "sort-packages": true
   },
   "require": {
-    "php": "^8.1",
+    "php": "^8.4",
     "composer/installers": "~2.0",
     "pimple/pimple": "^3.2",
-    "symfony/http-foundation": "~6.0 || ~7.0",
-    "thefrosty/wp-utilities": "^3.3"
+    "symfony/http-foundation": "^7.3.4",
+    "thefrosty/wp-utilities": "^3.9"
   },
   "require-dev": {
     "php-stubs/wordpress-stubs": "~6.2",
@@ -43,8 +43,7 @@
     "roots/wordpress": "^6.2",
     "symfony/var-dumper": "^6.4",
     "szepeviktor/phpstan-wordpress": "^1.1",
-    "thefrosty/coding-standard": "dev-main",
-    "vimeo/psalm": "^5.6"
+    "thefrosty/coding-standard": "dev-main"
   },
   "autoload": {
     "psr-4": {
@@ -68,9 +67,6 @@
     ],
     "phpstan": [
       "bash ./vendor/thefrosty/wp-utilities/bin/phpstan.sh"
-    ],
-    "psalm": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/psalm.sh"
     ],
     "tests": [
       "@phpcs"

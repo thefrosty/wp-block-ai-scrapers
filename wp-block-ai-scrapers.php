@@ -7,7 +7,7 @@
  * Version: 1.0.2
  * Requires at least: 6.2
  * Tested up to: 6.5
- * Requires PHP: 8.1
+ * Requires PHP: 8.4
  * Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
  * GitHub Plugin URI: https://github.com/thefrosty/wp-block-ai-scrapers
  * Primary Branch: develop
@@ -62,11 +62,11 @@ add_action('admin_notices', static function (): void {
     echo wp_kses_post(sprintf('<div class="error">%s</div>', wpautop($message)));
 });
 
-if (version_compare(PHP_VERSION, '8.1', '<')) {
+if (version_compare(PHP_VERSION, '8.4', '<')) {
     return add_filter('block_ai_scrapers_shutdown_error_message', static function (): string {
         return sprintf(
             esc_html__(
-                'Notice: WP Block AI Scrapers requires PHP version >= 8.1, you are running %s, all features are currently disabled.',
+                'Notice: WP Block AI Scrapers requires PHP version >= 8.4, you are running %s, all features are currently disabled.',
                 'wp-block-ai-scrapers'
             ),
             PHP_VERSION
