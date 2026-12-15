@@ -6,7 +6,7 @@
 **Requires at least:** 6.7  
 **Tested up to:** 7.1  
 **Requires PHP:** 8.4  
-**Stable tag:** 1.0.1  
+**Stable tag:** 2.0.0  
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ To install this package, edit your `composer.json` file:
 ```json
 {
     "require": {
-        "thefrosty/wp-block-ai-scrapers": "^1.0"
+        "thefrosty/wp-block-ai-scrapers": "^2.0"
     }
 }
 ```
@@ -50,6 +50,6 @@ Then run:
 
 Or, run:
 
-`$ composer require thefrosty/wp-block-ai-scrapers:^1.0`
+`$ composer require thefrosty/wp-block-ai-scrapers:^2.0`
 
 Inspired by https://github.com/jackmcconnell/no-ai-scrapers
