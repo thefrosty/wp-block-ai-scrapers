@@ -12,6 +12,7 @@ use Throwable;
 use function add_query_arg;
 use function admin_url;
 use function array_column;
+use function current_user_can;
 use function count;
 use function esc_url;
 use function in_array;
@@ -87,8 +88,9 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
     {
         $query = $this->getRequest()->query;
         $referer = !wp_get_referer() ? admin_url('plugins.php') : wp_get_referer();
-        if (!$this->verifyNonce()) {
-            $location = add_query_arg('success', 'false', $referer);
+        if (!current_user_can('activate_plugins') || !$this->verifyNonce()) {
+            wp_safe_redirect(add_query_arg('success', 'false', $referer));
+            exit;
         }
 
         $_file = wp_unslash($query->get('file'));
@@ -219,7 +221,7 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
         $query = $this->getRequest()->query;
         return ($query->has('action') && $query->get('action') === self::ACTION) &&
             ($query->has('file') && in_array($query->get('file'), array_column(File::cases(), 'value'), true)) &&
-            ($query->has(self::NONCE_KEY) && wp_verify_nonce($query->get(self::NONCE_KEY), self::NONCE_ACTION) !== 1);
+            ($query->has(self::NONCE_KEY) && wp_verify_nonce($query->get(self::NONCE_KEY), self::NONCE_ACTION) !== false);
     }
 
     /**
