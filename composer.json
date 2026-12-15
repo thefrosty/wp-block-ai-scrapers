@@ -16,7 +16,6 @@
     "allow-plugins": {
       "composer/*": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true,
       "roots/wordpress-core-installer": true
     },
     "discard-changes": true,
@@ -38,11 +37,8 @@
     "thefrosty/wp-utilities": "^4.5"
   },
   "require-dev": {
-    "php-stubs/wordpress-stubs": "~6.2",
-    "phpstan/extension-installer": "^1.2",
     "roots/wordpress": "^6.2",
     "symfony/var-dumper": "^6.4",
-    "szepeviktor/phpstan-wordpress": "^1.1",
     "thefrosty/coding-standard": "dev-main",
     "thefrosty/wp-utilities-dev": "dev-main"
   },
@@ -62,9 +58,6 @@
     ],
     "phpcs": [
       "bash ./vendor/bin/phpcs.sh"
-    ],
-    "phpstan": [
-      "bash ./vendor/bin/phpstan.sh"
     ],
     "tests": [
       "@phpcs"

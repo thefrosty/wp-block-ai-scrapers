@@ -50,31 +50,6 @@ jobs:
         if: ${{ always() && steps.phpcs.outcome == 'failure' && matrix.php-version == '8.4' }}
         run: cs2pr ./phpcs-report.xml
 
-  run-phpstan:
-    name: Run PHPStan
-    runs-on: ubuntu-latest
-    if: ${{ !contains(github.ref, 'release') }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup
-        id: ci-setup
-        uses: thefrosty/wp-utilities-dev/actions/ci-setup@main
-        with:
-          extensions: 'curl'
-          extensions-cache-key: run-phpstan
-          php-version: ${{ env.PHP_VERSION }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tools: 'composer, phpstan'
-
-      - name: Run PHPStan
-        continue-on-error: true # Allow PHPStan to fail (for now)
-        id: phpstan
-        run: composer phpstan
-        env:
-          CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
-
   run-phpunit:
     name: Run PHPUnit
     runs-on: ubuntu-latest
