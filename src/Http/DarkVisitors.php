@@ -10,12 +10,15 @@ use DOMXPath;
 use TheFrosty\WpBlockAiScrapers\Api\Filesystem;
 use TheFrosty\WpUtilities\Api\TransientsTrait;
 use TheFrosty\WpUtilities\Api\WpRemote;
+use function apply_filters;
+use function array_filter;
 use function array_reverse;
 use function delete_transient;
 use function in_array;
 use function libxml_use_internal_errors;
 use function method_exists;
 use function time;
+use function wp_parse_args;
 use function wp_remote_retrieve_body;
 use const DAY_IN_SECONDS;
 use const MONTH_IN_SECONDS;
@@ -127,6 +130,6 @@ class DarkVisitors implements Agents
     protected function getAgentTypes(): array
     {
         $defaults = ['AI Assistant', 'AI Data Scraper', 'AI Search Crawler', 'Scraper'];
-        return \array_filter(\wp_parse_args(\apply_filters('wp_block_ai_scrapers_agent_types', []), $defaults));
+        return array_filter(wp_parse_args(apply_filters('wp_block_ai_scrapers_agent_types', []), $defaults));
     }
 }

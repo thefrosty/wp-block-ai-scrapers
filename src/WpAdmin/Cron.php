@@ -46,7 +46,7 @@ class Cron extends AbstractHookProvider
      */
     protected function runner(): void
     {
-        add_action('shutdown', static function(): void {
+        add_action('shutdown', static function (): void {
             (new DarkVisitors())->updateCache();
         });
     }
