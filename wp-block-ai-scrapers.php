@@ -18,14 +18,12 @@ namespace TheFrosty\WpBlockAiScrapers;
 
 defined('ABSPATH') || exit;
 
-use Pimple\Container;
 use TheFrosty\WpBlockAiScrapers\Api\Htaccess;
 use TheFrosty\WpBlockAiScrapers\Api\RobotsTxt;
 use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Cron;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Settings;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
-use UnexpectedValueException;
 use function add_action;
 use function add_filter;
 use function apply_filters;
@@ -86,11 +84,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 }
 
 $plugin = PluginFactory::create('block-ai-scrapers');
-$container = $plugin->getContainer();
-if (!$container instanceof Container) {
-    throw new UnexpectedValueException('Unexpected object in Plugin container.');
-}
-$container->register(new ServiceProvider());
+$plugin->addServiceProvider(new ServiceProvider());
 
 $plugin
     ->add(new Cron())
@@ -101,7 +95,7 @@ $plugin
         function: static fn() => current_user_can('activate_plugins'),
         tag: 'init',
         admin_only: true,
-        args: [$container]
+        args: [$plugin->getContainer()]
     )
     ->initialize();
 

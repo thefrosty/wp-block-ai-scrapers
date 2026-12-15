@@ -4,29 +4,23 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers;
 
-use Pimple\Container;
-use Pimple\ServiceProviderInterface;
-use TheFrosty\WpUtilities\Utils\View;
+use TheFrosty\WpUtilities\Plugin\DefaultServiceProvider;
+use function dirname;
 
 /**
  * Class ServiceProvider
+ * Registers wp-utilities' default request & view entries, with the plugin's views added to the shared View.
  * @package TheFrosty\WpBlockAiScrapers
  */
-class ServiceProvider implements ServiceProviderInterface
+class ServiceProvider extends DefaultServiceProvider
 {
-    public const WP_UTILITIES_VIEW = 'wp_utilities.view';
 
     /**
-     * Register services.
-     * @param Container $pimple Container instance.
+     * Directories the shared View loads templates from.
+     * @return string[]
      */
-    public function register(Container $pimple): void
+    protected function getViewPaths(): array
     {
-        $pimple[self::WP_UTILITIES_VIEW] = static function (): View {
-            $view = new View();
-            $view->addPath(dirname(__DIR__) . '/resources/views/');
-
-            return $view;
-        };
+        return [dirname(__DIR__) . '/resources/views/'];
     }
 }
