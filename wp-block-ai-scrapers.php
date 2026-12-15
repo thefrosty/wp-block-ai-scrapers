@@ -98,7 +98,7 @@ $plugin
     ->addOnHook(RobotsTxt::class, 'admin_init')
     ->addOnConditionDeferred(
         wp_hook: Settings::class,
-        function: fn() => current_user_can('activate_plugins'),
+        function: static fn() => current_user_can('activate_plugins'),
         tag: 'init',
         admin_only: true,
         args: [$container]
