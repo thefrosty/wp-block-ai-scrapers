@@ -43,7 +43,8 @@
     "roots/wordpress": "^6.2",
     "symfony/var-dumper": "^6.4",
     "szepeviktor/phpstan-wordpress": "^1.1",
-    "thefrosty/coding-standard": "dev-main"
+    "thefrosty/coding-standard": "dev-main",
+    "thefrosty/wp-utilities-dev": "dev-main"
   },
   "autoload": {
     "psr-4": {
@@ -60,13 +61,10 @@
       "[ $COMPOSER_DEV_MODE -eq 0 ] || @install-codestandards"
     ],
     "phpcs": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpcs.sh"
-    ],
-    "phpmd": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpmd.sh"
+      "bash ./vendor/bin/phpcs.sh"
     ],
     "phpstan": [
-      "bash ./vendor/thefrosty/wp-utilities/bin/phpstan.sh"
+      "bash ./vendor/bin/phpstan.sh"
     ],
     "tests": [
       "@phpcs"
