@@ -63,7 +63,6 @@ trait Filesystem
         return $this->filesystem->exists($path);
     }
 
-
     /**
      * Checks if a file is readable.
      * @param string $file Path to file.

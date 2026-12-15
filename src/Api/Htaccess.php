@@ -33,7 +33,7 @@ class Htaccess extends Writer
         $contents = $this->getContents($file);
 
         if ($contents !== null) {
-            // Replace rules if they already exist
+            // Replace rules if they already exist.
             if (str_contains($contents, DarkVisitors::BEGIN_STRING)) {
                 $regex = sprintf("/(?s)(%s).*?(%s)/", DarkVisitors::BEGIN_STRING, DarkVisitors::END_STRING);
                 $contents = preg_replace($regex, $this->buildContent($results), $contents);

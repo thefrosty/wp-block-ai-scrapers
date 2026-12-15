@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\Api;
 
-use Exception;
 use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
 use TheFrosty\WpUtilities\Plugin\AbstractHookProvider;
 use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestInterface;
 use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestTrait;
+use Throwable;
 use function add_query_arg;
 use function admin_url;
 use function array_column;
 use function esc_url;
 use function in_array;
+use function is_string;
 use function wp_nonce_url;
+use function wp_unslash;
 use function wp_verify_nonce;
 
 /**
@@ -31,15 +33,6 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
     final protected const NONCE_KEY = '_wpAiNonce';
 
     /**
-     * Add class hooks.
-     * @return void
-     */
-    public function addHooks(): void
-    {
-        $this->addAction('admin_action_' . self::ACTION, [$this, 'build']);
-    }
-
-    /**
      * Build a nonce action URL.
      * @param File $file
      * @return string
@@ -53,6 +46,15 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
                 self::NONCE_KEY
             )
         );
+    }
+
+    /**
+     * Add class hooks.
+     * @return void
+     */
+    public function addHooks(): void
+    {
+        $this->addAction('admin_action_' . self::ACTION, [$this, 'build']);
     }
 
     /**
@@ -82,20 +84,22 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
             $location = add_query_arg('success', 'false', $referer);
         }
 
-        $_file = \wp_unslash($query->get('file'));
-        $enum = !\is_string($_file) ? null : File::tryFrom($_file);
+        $_file = wp_unslash($query->get('file'));
+        $enum = !is_string($_file) ? null : File::tryFrom($_file);
         if ($enum) {
             $results = $this->getResults($this->path($enum));
-            if ($results) {
+            // The Nginx config can't be written from WordPress.
+            $class = match ($enum) {
+                File::_HTACCESS => new Htaccess(),
+                File::NGINX => null,
+                File::ROBOTS_TXT => new RobotsTxt(),
+            };
+            if ($results && $class) {
                 try {
-                    $class = match ($enum) {
-                        File::_HTACCESS => new Htaccess(),
-                        File::NGINX => throw new Exception('Can not write to Nginx config.'),
-                        File::ROBOTS_TXT => new RobotsTxt(),
-                    };
                     $class->write($results, $enum);
                     $location = add_query_arg('success', $enum->value, $referer);
-                } catch (Exception) {
+                } catch (Throwable) {
+                    // Writing failed: redirect back without a success flag.
                 }
             }
         }
@@ -171,7 +175,7 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
     {
         $query = $this->getRequest()->query;
         return ($query->has('action') && $query->get('action') === self::ACTION) &&
-            ($query->has('file') && in_array($query->get('file'), array_column(File::cases(), 'value'))) &&
+            ($query->has('file') && in_array($query->get('file'), array_column(File::cases(), 'value'), true)) &&
             ($query->has(self::NONCE_KEY) && wp_verify_nonce($query->get(self::NONCE_KEY), self::NONCE_ACTION) !== 1);
     }
 
