@@ -17,7 +17,7 @@
     <arg name="tab-width" value="4"/>
 
     <config name="ignore_warnings_on_exit" value="1"/>
-    <config name="minimum_supported_wp_version" value="6.2"/>
+    <config name="minimum_supported_wp_version" value="6.7"/>
     <config name="testVersion" value="8.4-"/>
 
     <!-- Shared standard from thefrosty/coding-standard (TheFrostyCodingStandard/ruleset.xml). -->
