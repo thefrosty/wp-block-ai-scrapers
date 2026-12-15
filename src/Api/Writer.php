@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\Api;
 
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpUtilities\Plugin\AbstractHookProvider;
 use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestInterface;
 use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestTrait;
@@ -12,13 +12,16 @@ use Throwable;
 use function add_query_arg;
 use function admin_url;
 use function array_column;
+use function array_map;
 use function count;
 use function current_user_can;
 use function esc_url;
+use function implode;
 use function in_array;
 use function is_array;
 use function is_string;
 use function ltrim;
+use function preg_quote;
 use function preg_split;
 use function rtrim;
 use function sprintf;
@@ -132,7 +135,7 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
      */
     protected function replaceRules(string $contents, string $rules): string
     {
-        $regex = sprintf('/%s.*?%s/s', DarkVisitors::BEGIN_STRING, DarkVisitors::END_STRING);
+        $regex = sprintf('/%s.*?%s/s', AiRobotsTxt::BEGIN_STRING, AiRobotsTxt::END_STRING);
         $parts = preg_split($regex, $contents, 2);
 
         // Leave the contents alone if the closing marker is missing.
@@ -181,25 +184,26 @@ abstract class Writer extends AbstractHookProvider implements HttpFoundationRequ
     }
 
     /**
-     * Build the results from Dark Visitors.
+     * Build the results from the AI agents list.
      * @return array|null
      */
     protected function buildResults(): ?array
     {
-        $visitors = new DarkVisitors();
-        $agents = $visitors->getAgents();
+        $agents = (new AiRobotsTxt())->getAgents();
 
-        if (!$agents) {
-            return null;
-        }
+        return !$agents ? null : $agents;
+    }
 
-        $list = $visitors->getNodeList($agents);
+    /**
+     * Build the regex pattern that matches any of the agents as a whole word.
+     * @param array $results
+     * @return string
+     */
+    protected function buildPattern(array $results): string
+    {
+        $agents = array_map(static fn(string $agent): string => preg_quote($agent), $results);
 
-        if (!$list) {
-            return null;
-        }
-
-        return $visitors->buildResults($list);
+        return sprintf('\\b(%s)\\b', implode('|', $agents));
     }
 
     /**

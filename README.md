@@ -21,6 +21,18 @@
 A simple way to block AI Scraper bots in your WordPress' <code>.htaccess</code>, <code>nginx</code>, or 
 <code>robots.txt</code> file
 
+## Agent list
+
+The agents come from the community-maintained [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list 
+(MIT licensed). Use the `wp_block_ai_scrapers_agents` filter to add or remove agents, for example to keep Facebook link 
+previews working and stop the generic `Spider` entry from blocking Baidu and Sogou in `.htaccess`:
+
+```php
+add_filter('wp_block_ai_scrapers_agents', static function (array $agents): array {
+    return array_diff($agents, ['facebookexternalhit', 'Spider']);
+});
+```
+
 ## Package Installation (via Composer)
 
 To install this package, edit your `composer.json` file:
