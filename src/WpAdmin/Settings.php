@@ -8,7 +8,7 @@ use TheFrosty\WpBlockAiScrapers\Api\File;
 use TheFrosty\WpBlockAiScrapers\Api\Htaccess;
 use TheFrosty\WpBlockAiScrapers\Api\Nginx;
 use TheFrosty\WpBlockAiScrapers\Api\RobotsTxt;
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpBlockAiScrapers\ServiceProvider;
 use TheFrosty\WpUtilities\Plugin\AbstractContainerProvider;
 use TheFrosty\WpUtilities\Plugin\HttpFoundationRequestInterface;
@@ -111,9 +111,9 @@ onclick="document.getElementById(\'block-ai-scrapers\').classList.toggle(\'hidde
             return $meta;
         }
 
-        $visitors = new DarkVisitors();
-        $timeout = !method_exists($visitors, 'getTransientTimeout') ? null :
-            $visitors->getTransientTimeout($visitors->getKey());
+        $agents = new AiRobotsTxt();
+        $timeout = !method_exists($agents, 'getTransientTimeout') ? null :
+            $agents->getTransientTimeout($agents->getKey());
         if ($timeout) {
             $title = esc_html__('Refresh cache', 'wp-block-ai-scrapers');
             $meta[] = sprintf(
@@ -213,7 +213,7 @@ onclick="document.getElementById(\'block-ai-scrapers\').classList.toggle(\'hidde
         }
 
         $force = $query->get('force') === 'refresh';
-        (new DarkVisitors())->updateCache($force);
+        (new AiRobotsTxt())->updateCache($force);
 
         wp_safe_redirect($referer);
         exit;

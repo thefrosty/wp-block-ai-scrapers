@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\Api;
 
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
-use function implode;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use function str_contains;
 
 /**
@@ -32,7 +31,7 @@ class Htaccess extends Writer
 
         if ($contents !== null) {
             // Replace rules if they already exist.
-            if (str_contains($contents, DarkVisitors::BEGIN_STRING)) {
+            if (str_contains($contents, AiRobotsTxt::BEGIN_STRING)) {
                 $contents = $this->replaceRules($contents, $this->buildContent($results));
 
                 $this->putContents($file, $contents);
@@ -51,14 +50,14 @@ class Htaccess extends Writer
      */
     protected function buildContent(array $results): string
     {
-        $agents = implode('|', $results);
-        $content = DarkVisitors::BEGIN_STRING . PHP_EOL;
+        $agents = $this->buildPattern($results);
+        $content = AiRobotsTxt::BEGIN_STRING . PHP_EOL;
         $content .= '<IfModule mod_rewrite.c>' . PHP_EOL;
         $content .= 'RewriteEngine On' . PHP_EOL;
-        $content .= "RewriteCond %{HTTP_USER_AGENT} \"($agents)\" [NC]" . PHP_EOL;
+        $content .= "RewriteCond %{HTTP_USER_AGENT} \"$agents\" [NC]" . PHP_EOL;
         $content .= 'RewriteRule "^.*$" - [F,L]' . PHP_EOL;
         $content .= '</IfModule>' . PHP_EOL;
-        $content .= DarkVisitors::END_STRING;
+        $content .= AiRobotsTxt::END_STRING;
 
         return $content;
     }

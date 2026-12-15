@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\WpAdmin;
 
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpUtilities\Plugin\AbstractHookProvider;
 use function add_action;
 use function wp_next_scheduled;
@@ -47,7 +47,7 @@ class Cron extends AbstractHookProvider
     protected function runner(): void
     {
         add_action('shutdown', static function (): void {
-            (new DarkVisitors())->updateCache();
+            (new AiRobotsTxt())->updateCache();
         });
     }
 }

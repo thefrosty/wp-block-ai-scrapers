@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\Api;
 
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use function implode;
 use function str_contains;
 
@@ -32,7 +32,7 @@ class RobotsTxt extends Writer
 
         if ($contents !== null) {
             // Replace rules if they already exist.
-            if (str_contains($contents, DarkVisitors::BEGIN_STRING)) {
+            if (str_contains($contents, AiRobotsTxt::BEGIN_STRING)) {
                 $contents = $this->replaceRules($contents, $this->buildContent($results));
 
                 $this->putContents($file, $contents);
@@ -52,14 +52,14 @@ class RobotsTxt extends Writer
     protected function buildContent(array $results): string
     {
         $line_items = [
-            DarkVisitors::BEGIN_STRING . "\n\n",
+            AiRobotsTxt::BEGIN_STRING . "\n\n",
         ];
 
         foreach ($results as $result) {
             $line_items[] = 'User-agent: ' . $result . "\n" . 'Disallow: /' . "\n\n";
         }
 
-        $line_items[] = DarkVisitors::END_STRING;
+        $line_items[] = AiRobotsTxt::END_STRING;
 
         return implode('', $line_items);
     }

@@ -21,7 +21,7 @@ defined('ABSPATH') || exit;
 use Pimple\Container;
 use TheFrosty\WpBlockAiScrapers\Api\Htaccess;
 use TheFrosty\WpBlockAiScrapers\Api\RobotsTxt;
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Cron;
 use TheFrosty\WpBlockAiScrapers\WpAdmin\Settings;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
@@ -115,14 +115,14 @@ register_activation_hook(
 register_deactivation_hook(
     __FILE__,
     static function (): void {
-        if (!is_readable(__DIR__ . '/vendor/autoload.php') || !class_exists(DarkVisitors::class)) {
+        if (!is_readable(__DIR__ . '/vendor/autoload.php') || !class_exists(AiRobotsTxt::class)) {
             if (defined('WP_DEBUG') && WP_DEBUG) {
                 error_log('The Block AI Scrapers plugin could not run proper deactivation hook.');
             }
             return;
         }
         include_once __DIR__ . '/vendor/autoload.php';
-        delete_transient((new DarkVisitors())->getKey());
+        delete_transient((new AiRobotsTxt())->getKey());
         wp_unschedule_event(time(), Cron::HOOK);
     }
 );

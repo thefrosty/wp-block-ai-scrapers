@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace TheFrosty\WpBlockAiScrapers\Api;
 
-use TheFrosty\WpBlockAiScrapers\Http\DarkVisitors;
-use function implode;
+use TheFrosty\WpBlockAiScrapers\Http\AiRobotsTxt;
 
 /**
  * Class Nginx
@@ -31,13 +30,13 @@ class Nginx extends Writer
      */
     protected function buildContent(array $results): string
     {
-        $agents = implode('|', $results);
-        $content = DarkVisitors::BEGIN_STRING . PHP_EOL;
+        $agents = $this->buildPattern($results);
+        $content = AiRobotsTxt::BEGIN_STRING . PHP_EOL;
         $content .= '# Case sensitive matching' . PHP_EOL;
-        $content .= "if (\$http_user_agent ~ ($agents)) {" . PHP_EOL;
+        $content .= "if (\$http_user_agent ~ \"$agents\") {" . PHP_EOL;
         $content .= "\t" . 'return 403;' . PHP_EOL;
         $content .= '}' . PHP_EOL;
-        $content .= DarkVisitors::END_STRING;
+        $content .= AiRobotsTxt::END_STRING;
 
         return $content;
     }
