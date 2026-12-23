@@ -116,7 +116,9 @@ register_deactivation_hook(
             return;
         }
         include_once __DIR__ . '/vendor/autoload.php';
-        delete_transient((new AiRobotsTxt())->getKey());
+        // Two lines, since `new Foo()->bar()` would stop older PHP from reaching the version notice above.
+        $ai_robots_txt = new AiRobotsTxt();
+        delete_transient($ai_robots_txt->getKey());
         wp_unschedule_event(time(), Cron::HOOK);
     }
 );
