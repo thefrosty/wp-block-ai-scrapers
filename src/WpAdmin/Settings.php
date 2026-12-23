@@ -210,7 +210,7 @@ class Settings extends AbstractContainerProvider implements HttpFoundationReques
         }
 
         $force = $query->get('force') === 'refresh';
-        (new AiRobotsTxt())->updateCache($force);
+        new AiRobotsTxt()->updateCache($force);
 
         wp_safe_redirect($referer);
         exit;
