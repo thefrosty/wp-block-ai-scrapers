@@ -20,7 +20,6 @@ use function array_unshift;
 use function check_ajax_referer;
 use function current_user_can;
 use function date;
-use function esc_attr__;
 use function esc_html__;
 use function explode;
 use function human_time_diff;
@@ -89,9 +88,7 @@ class Settings extends AbstractContainerProvider implements HttpFoundationReques
         array_unshift(
             $actions,
             sprintf(
-                '<a href="javascript:;" 
-onclick="document.getElementById(\'block-ai-scrapers\').classList.toggle(\'hidden\')" title="%1$s">%2$s</a>',
-                esc_attr__('Show the plugin settings', 'wp-block-ai-scrapers'),
+                '<button type="button" class="button-link" aria-controls="block-ai-scrapers">%1$s</button>',
                 esc_html__('Settings', 'wp-block-ai-scrapers')
             )
         );
