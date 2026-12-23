@@ -12,7 +12,6 @@ use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
-use function delete_transient;
 use function is_array;
 use function is_string;
 use function json_decode;
@@ -38,6 +37,7 @@ class AiRobotsTxt implements Agents
     final public const BEGIN_STRING = '# BEGIN Block AI Scrapers';
     final public const END_STRING = '# END Block AI Scrapers';
     private const AGENT_PATTERN = '/\A[a-z0-9][a-z0-9 ._\/-]*\z/i';
+    private const EXPIRATION = MONTH_IN_SECONDS;
     private const PREFIX = '_ai_scrapers_';
 
     /**
@@ -49,10 +49,9 @@ class AiRobotsTxt implements Agents
     {
         $key = $this->getKey();
         $timeout = !method_exists($this, 'getTransientTimeout') ? null : $this->getTransientTimeout($key);
-        if ($force || $timeout && time() - $timeout > DAY_IN_SECONDS) {
-            delete_transient($key);
-        }
-        $this->getAgents($force);
+        // The timeout is when the list expires, so this is true once it was saved more than a day ago (or never).
+        $is_old = !$timeout || $timeout - self::EXPIRATION < time() - DAY_IN_SECONDS;
+        $this->getAgents($force || $is_old);
     }
 
     /**
@@ -65,15 +64,16 @@ class AiRobotsTxt implements Agents
         $key = $this->getKey();
         $agents = $this->getTransient($key);
         if ($force || !is_array($agents) || !$agents) {
-            $agents = $this->fetchAgents();
-            // Don't cache a failed request.
-            if ($agents) {
-                $this->setTransient($key, $agents, MONTH_IN_SECONDS);
+            $fetched = $this->fetchAgents();
+            // Don't cache a failed request, and keep using the list we have.
+            if ($fetched) {
+                $agents = $fetched;
+                $this->setTransient($key, $agents, self::EXPIRATION);
             }
         }
 
         // Filtered names are validated too, since they're written to server config files.
-        return $this->validate((array)apply_filters('wp_block_ai_scrapers_agents', $agents));
+        return $this->validate((array)apply_filters('wp_block_ai_scrapers_agents', is_array($agents) ? $agents : []));
     }
 
     /**
